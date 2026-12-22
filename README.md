@@ -1,47 +1,96 @@
 # Spam Filter Lab
 
-[Try the interactive lab](https://jaswanth-sai.vercel.app/#dataLab) · [View my portfolio](https://jaswanth-sai.vercel.app/)
+[Try the live classifier](https://jaswanth-sai.vercel.app/#dataLab) · [Explore the evaluation](web/metrics.json) · [View my portfolio](https://jaswanth-sai.vercel.app/)
 
-How much spam can a filter catch without flagging too many genuine comments? This interactive lab lets you set a decision threshold, inspect the errors it produces and see how the results change when spam becomes more or less common.
+I built this email classifier for my B.Tech in Artificial Intelligence & Data Science portfolio. It uses **TF–IDF and logistic regression** to score an email’s subject and body. The Python training pipeline exports one model that runs in the browser, at the command line and through a local HTTP API.
 
-I built this as part of my **B.Tech in Artificial Intelligence & Data Science** portfolio, with a focus on model evaluation in social media analytics.
+On **5,796 held-out Enron-Spam emails**, the classifier caught **2,890 of 2,900 spam messages**. It missed 10 and flagged 43 genuine emails.
 
-![Precision rises and recall falls as the threshold increases. At 0.50, the filter reaches 93.5% precision and 94.0% recall on the simulated sample.](assets/thresholds.svg)
+| Accuracy | Precision | Recall | F1 | ROC AUC |
+| ---: | ---: | ---: | ---: | ---: |
+| 99.09% | 98.53% | 99.66% | 99.09% | 0.9989 |
+
+![Precision and recall across thresholds on the test set. At the validation cutoff of 0.53, precision is 98.53% and recall is 99.66%.](assets/thresholds.svg)
+
+## Try the decision boundary
+
+Open [**Try an email** in the portfolio](https://jaswanth-sai.vercel.app/#dataLab) and select **Borderline**. The example “Please review this special offer before Friday.” scores about `0.5169`. Lower the threshold from `0.53` to `0.51` and its label changes from genuine to spam. The score stays the same. The browser computes predictions locally, and the chart always uses the fixed test set.
 
 ## Run locally
 
-Download the repository and open [`index.html`](index.html) in a browser. The page runs offline with plain HTML, CSS and JavaScript. It requires no installation, API key or server.
+The repository includes the trained [model](web/model.json). Inference uses only the Python standard library. These commands were tested with Python 3.12.
 
-## Try an experiment
+```bash
+git clone https://github.com/yjaswanthin/spam-filter-lab.git
+cd spam-filter-lab
+python -m spamfilter "Please review this special offer before Friday."
+python -m spamfilter.serve
+```
 
-1. Keep **Spam in sample** at 20%. Adjust **Decision threshold** until precision reaches at least 90% and recall reaches at least 85%.
-2. Open **Confusion matrix** to inspect the genuine comments flagged and the spam comments missed. **View calculations** shows the arithmetic behind each score.
-3. Hold the threshold at 0.50 and reduce the spam share to 10%. Recall stays at 94.0%, but precision drops from 93.5% to 87.0%. With fewer spam comments in the sample, false positives make up a larger share of all flags.
+Open [localhost on port 8000](http://127.0.0.1:8000/). To score a plain-text file, run `python -m spamfilter < message.txt`. Use `--threshold 0.51` to override the default for a single prediction.
 
-## Results at 20% spam
+### Local API
 
-The sample contains 200 spam comments and 800 genuine comments. Each row uses the same 1,000 scores.
+With the server running, send a JSON body to `POST /api/predict`. The `threshold` field is optional. `GET /api/metrics` returns the split counts, validation trials, test results and 99 threshold settings.
 
-| Threshold | Genuine flagged | Spam missed | Precision | Recall | F1 |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.40 | 37 | 5 | 84.1% | 97.5% | 90.3% |
-| **0.50** | **13** | **12** | **93.5%** | **94.0%** | **93.8%** |
-| 0.70 | 1 | 48 | 99.3% | 76.0% | 86.1% |
+```bash
+curl http://127.0.0.1:8000/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Please review this special offer before Friday."}'
+```
 
-Raising the threshold from 0.40 to 0.50 prevents 24 false flags at the cost of missing 7 more spam comments. At 0.70, just one genuine comment is flagged, but almost a quarter of the spam gets through.
+```json
+{"label":"ham","score":0.5169183936077814,"threshold":0.53}
+```
 
-## How the simulation works
+`ham` means genuine email. The API flags scores at or above the threshold. It listens on the loopback interface, accepts up to 64 KiB per request and does not log submitted text.
 
-The lab assigns reproducible synthetic scores to comments with known labels. A score at or above the selected threshold counts as a spam prediction. The same scoring rule applies across all seven spam proportions and 81 threshold settings.
+## How I evaluated the model
 
-- **Precision** is the fraction of flagged comments that are spam, calculated as `TP / (TP + FP)`.
-- **Recall** is the fraction of all spam comments that the filter catches, calculated as `TP / (TP + FN)`.
-- **F1** is the harmonic mean of precision and recall, calculated as `2TP / (2TP + FP + FN)`.
+I used a [pinned CSV snapshot](https://github.com/rtajeswar01/email-spam-dataset-dev/tree/611f16bda8d2c9b23b661976abfab84d6adbc183) of the [Enron-Spam corpus](https://www2.aueb.gr/users/ion/data/enron-spam/). The loader verifies its SHA-256 checksum. It combines only the subject and body, excludes 54 records without usable words and removes 4,684 duplicate inputs after normalization. That leaves 28,978 of the original 33,716 emails.
 
-Here, TP counts correctly flagged spam, FP counts genuine comments flagged by mistake, and FN counts spam that slipped through.
+| Stratified split | Spam | Genuine | Total | Purpose |
+| --- | ---: | ---: | ---: | --- |
+| Training | 8,700 | 8,686 | 17,386 | Fit IDF and classifier weights |
+| Validation | 2,901 | 2,895 | 5,796 | Select features, regularization and cutoff |
+| Test | 2,900 | 2,896 | 5,796 | Evaluate the frozen export |
 
-These figures describe a simulation. The lab uses no private messages, trains no model and makes no claims about performance on real email.
+- The **feature pipeline** lowercases the first 4,000 ASCII words of at least two letters each. It hashes them into 32,768 buckets and applies sublinear term frequency, smoothed inverse document frequency and L2 normalization.
+- For **model selection**, I compared word unigrams with unigrams plus bigrams at `C` values of 1, 10 and 50. I tested thresholds from 0.01 to 0.99, maximizing validation F1 and breaking ties by precision.
+- The **exported model** uses unigrams, `C = 50` and a **0.53** cutoff. Its validation F1 was **98.77%**. The browser and Python read the same float32 weights and IDF values. The repository excludes raw emails.
 
-## Author
+### Test confusion matrix
 
-[Jaswanth Sai Yalamanchali](https://jaswanth-sai.vercel.app/) · AI & Data Science · Mechatronics Engineering
+| Actual class | Predicted spam | Predicted genuine |
+| --- | ---: | ---: |
+| Spam | 2,890 | 10 |
+| Genuine | 43 | 2,853 |
+
+At a higher threshold of 0.75, false flags fall from 43 to 22 while missed spam rises from 10 to 25. The published cutoff stays at 0.53 because it was selected on validation data. The test curve illustrates the trade-off.
+
+## Reproduce the results
+
+Create a Python 3.12 virtual environment in the repository root and activate it. The commands below use macOS or Linux. In PowerShell, replace the activation line with `.venv\Scripts\Activate.ps1`.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m spamfilter.train
+python -m spamfilter.chart
+python -m unittest discover -s tests -v
+```
+
+Training downloads the pinned CSV to `data/dataset.csv` on first use. Supply `--data path/to/dataset.csv` to use a local copy of the same snapshot. The split seed is 42. Training writes [model.json](web/model.json) and [metrics.json](web/metrics.json). The chart command redraws the README figure from the saved counts.
+
+The tests cover normalization, duplicate handling, split isolation, scoring, the API and metric calculations. With the default dataset present, they recompute every held-out confusion matrix. Node.js 18 or later enables the JavaScript and Python parity test.
+
+## Scope and limitations
+
+This is a historical, roughly balanced English email benchmark. The random split can place related threads or senders in different sets. Modern inboxes, short messages, other languages and different spam rates can produce very different results. Treat the score as a decision aid and review flagged mail before taking action.
+
+The original portfolio exercise used simulated comment scores. The results above come from the trained email classifier and are specific to this evaluation.
+
+**Dataset reference** · V. Metsis, I. Androutsopoulos and G. Paliouras, [Spam Filtering with Naive Bayes — Which Naive Bayes?](https://www2.aueb.gr/users/ion/docs/ceas2006_paper.pdf), CEAS 2006.
+
+**Author** · [Jaswanth Sai Yalamanchali](https://jaswanth-sai.vercel.app/)

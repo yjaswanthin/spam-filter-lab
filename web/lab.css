@@ -1,0 +1,50 @@
+#dataLab .study-modes {justify-content:space-between;gap:8px}
+#dataLab .study-modes button {white-space:nowrap}
+#dataLab .test-summary, #dataLab .email-result, #dataLab .email-examples {
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+}
+#dataLab .test-summary {
+  margin:0 0 4px; min-height:40px; font-size:.89rem; font-weight:600; color:var(--secondary);
+}
+#dataLab #accuracy {margin-left:4px; font-variant-numeric:tabular-nums; color:var(--ink)}
+#dataLab #restoreCutoff {color:var(--blue); padding:8px 0; font-size:inherit; font-weight:700}
+#dataLab #restoreCutoff:hover:not(:disabled) {text-decoration:underline; text-underline-offset:3px}
+#dataLab #restoreCutoff:disabled {opacity:1; color:var(--muted); font-weight:500; cursor:default}
+#dataLab #modelEmail {
+  grid-template-rows:auto 1fr auto auto; align-items:stretch; padding:12px 14px 10px; gap:7px;
+  min-height:186px; font-size:.89rem; line-height:1.35;
+}
+#dataLab .email-examples {justify-content:flex-start; gap:6px}
+#dataLab .email-examples button {
+  border:1px solid var(--line); border-radius:8px; color:var(--secondary);
+  font-size:.83rem; line-height:1.25; padding:6px 10px; font-weight:600;
+}
+#dataLab .email-examples button:is(:hover,[aria-pressed=true]) {
+  color:var(--blue); background:var(--soft); border-color:var(--blue-dim);
+}
+#dataLab textarea {
+  display:block; width:100%; height:100%; min-height:0; padding:7px 10px;
+  resize:none; border:1px solid var(--line); border-radius:8px;
+  font:inherit; color:var(--ink); background:var(--bg); box-sizing:border-box;
+}
+#dataLab .email-result {font-weight:700; color:var(--secondary); font-variant-numeric:tabular-nums}
+#dataLab #verdict[data-label="spam"] {color:var(--negative)}
+#dataLab #verdict[data-label="ham"] {color:var(--positive)}
+#dataLab .local-note {color:var(--muted); font-size:.8rem}
+#dataLab .workings p {overflow-wrap:anywhere}
+@media(max-width:470px), (min-width:931px) and (max-width:1050px) {
+  #dataLab .test-summary {font-size:.81rem}
+  #dataLab .study-modes button {font-size:.86rem}
+  #dataLab .study-modes {gap:5px}
+  #dataLab #modelEmail {padding:9px 10px; gap:6px; min-height:196px}
+  #dataLab textarea {font-size:1rem}
+  #dataLab .email-examples button {font-size:.8rem; padding:6px 8px}
+  #dataLab .local-note {font-size:.77rem}
+}
+@media(max-width:390px) {
+  #dataLab .study-modes button {font-size:clamp(.715rem,3.45vw,.835rem)}
+  #dataLab .test-summary {font-size:.76rem; letter-spacing:-.02em}
+  #dataLab .email-examples button {font-size:.755rem; padding:6px}
+  #dataLab .email-result {font-size:.8rem}
+  #dataLab .figures dt {font-size:.795rem}
+}
