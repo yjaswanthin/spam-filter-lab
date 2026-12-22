@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="390" viewBox="0 0 840 390" font-family="DejaVu Sans,Arial,sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">Precision and recall by decision threshold</title>
+<desc id="desc">With 20 percent spam in 1,000 simulated comments, a threshold of 0.50 gives 93.5 percent precision and 94 percent recall.</desc>
+<rect x="1" y="1" width="838" height="388" rx="16" fill="#f8faff" stroke="#dbe3f1"/>
+<text x="28" y="37" font-size="23" fill="#112041" text-anchor="start" font-weight="700">Decision threshold</text>
+<text x="800" y="36" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">1,000 simulated comments  /  20% spam</text>
+<line x1="84" x2="799" y1="287" y2="287" stroke="#d9e1ef" stroke-width="1" />
+<text x="69" y="293" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">20%</text>
+<line x1="84" x2="799" y1="234" y2="234" stroke="#d9e1ef" stroke-width="1" />
+<text x="69" y="240" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">40%</text>
+<line x1="84" x2="799" y1="181" y2="181" stroke="#d9e1ef" stroke-width="1" />
+<text x="69" y="187" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">60%</text>
+<line x1="84" x2="799" y1="127" y2="127" stroke="#d9e1ef" stroke-width="1" />
+<text x="69" y="133" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">80%</text>
+<line x1="84" x2="799" y1="74" y2="74" stroke="#d9e1ef" stroke-width="1" />
+<text x="69" y="80" font-size="16" fill="#53617a" text-anchor="end" font-weight="400">100%</text>
+<line x1="84" x2="84" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="84" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.10</text>
+<line x1="173" x2="173" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="173" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.20</text>
+<line x1="263" x2="263" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="263" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.30</text>
+<line x1="352" x2="352" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="352" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.40</text>
+<line x1="442" x2="442" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="442" y="314" font-size="16" fill="#112041" text-anchor="middle" font-weight="700">0.50</text>
+<line x1="531" x2="531" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="531" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.60</text>
+<line x1="620" x2="620" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="620" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.70</text>
+<line x1="710" x2="710" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="710" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.80</text>
+<line x1="799" x2="799" y1="74" y2="287" stroke="#e3e9f3" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="799" y="314" font-size="16" fill="#53617a" text-anchor="middle" font-weight="400">0.90</text>
+<line x1="442" x2="442" y1="68" y2="289" stroke="#506587" stroke-width="1.7" stroke-dasharray="5 5"/>
+<polyline fill="none" points="84,255 93,251 102,247 111,243 120,239 129,234 138,230 147,225 156,220 164,215 173,210 182,205 191,200 200,195 209,190 218,185 227,180 236,175 245,169 254,164 263,160 272,155 281,150 290,145 299,141 307,136 316,132 325,128 334,124 343,120 352,116 361,114 370,110 379,107 388,105 397,101 406,99 415,97 424,95 433,92 442,91 450,89 459,88 468,86 477,85 486,84 495,83 504,81 513,80 522,80 531,79 540,79 549,77 558,77 567,77 576,76 585,76 593,76 602,76 611,76 620,76 629,74 638,74 647,74 656,74 665,74 674,74 683,74 692,74 701,74 710,74 719,74 727,74 736,74 745,74 754,74 763,74 772,74 781,74 790,74 799,74" stroke="#274dcc" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6" />
+<polyline fill="none" points="84,74 93,74 102,74 111,74 120,74 129,74 138,74 147,74 156,74 164,74 173,74 182,74 191,74 200,75 209,75 218,75 227,75 236,75 245,75 254,75 263,77 272,77 281,77 290,77 299,78 307,78 316,78 325,79 334,79 343,81 352,81 361,82 370,82 379,83 388,83 397,85 406,86 415,87 424,89 433,90 442,90 450,93 459,94 468,95 477,97 486,98 495,101 504,102 513,105 522,106 531,109 540,111 549,114 558,117 567,119 576,122 585,125 593,127 602,131 611,134 620,138 629,142 638,146 647,150 656,154 665,158 674,163 683,167 692,173 701,178 710,183 719,188 727,194 736,200 745,207 754,212 763,219 772,227 781,234 790,240 799,248" stroke="#047a6f" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.6" stroke-dasharray="8 6"/>
+<circle cx="442" cy="91" r="6.5" fill="#112041" stroke="white" stroke-width="2.5"/>
+<line x1="28" x2="812" y1="335" y2="335" stroke="#d9e1ef" stroke-width="1" />
+<text x="30" y="368" font-size="18" fill="#112041" text-anchor="start" font-weight="700">At 0.50</text>
+<line x1="159" x2="191" y1="361" y2="361" stroke="#274dcc" stroke-width="4" />
+<text x="204" y="368" font-size="18" fill="#274dcc" text-anchor="start" font-weight="700">Precision  93.5%</text>
+<line x1="403" x2="435" y1="361" y2="361" stroke="#047a6f" stroke-width="4" stroke-dasharray="7 4"/>
+<text x="447" y="368" font-size="18" fill="#047a6f" text-anchor="start" font-weight="700">Recall  94.0%</text>
+<text x="799" y="368" font-size="18" fill="#112041" text-anchor="end" font-weight="700">F1  93.8%</text>
+</svg>
